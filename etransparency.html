@@ -1,0 +1,116 @@
+---
+layout: default
+title: e-Transparency Index of Syrian civil society organisations
+section: research
+permalink: /etransparency/
+summary: "Preliminary results: what 95 Syrian civil society organisations with a working website publish online about their identity, governance, finances, programmes and accountability. Organisations are not named."
+---
+<style>
+.eti { display: flex; flex-direction: column; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 3.5rem) 4rem; }
+.eti-head { display: flex; flex-direction: column; gap: 0.9rem; }
+.eti-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-size: 0.8125rem; color: var(--muted); }
+.eti-badge { font-weight: 600; color: var(--articles); border: 1px solid var(--articles); padding: 0.3rem 0.7rem; border-radius: var(--radius); }
+.eti h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 52rem; }
+.eti h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; }
+.eti-lead { font-size: 1.125rem; line-height: 1.55; color: var(--ink-2); max-width: 47rem; }
+.eti-filters { display: flex; flex-direction: column; gap: 1.1rem; border: 1px solid var(--line); border-radius: 12px; padding: 1.4rem 1.5rem; }
+.eti-filters h2 { font-family: var(--sans); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+.eti-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.eti-count { font-size: 0.9375rem; color: var(--ink-2); }
+.eti-count strong { color: var(--ink); }
+.eti-groups { display: flex; flex-wrap: wrap; gap: 1.25rem 2.25rem; }
+.eti-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.eti-group legend { font-size: 0.8125rem; font-weight: 600; color: var(--muted); padding: 0; margin-bottom: 0.5rem; }
+.eti-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.eti button { cursor: pointer; min-height: 2.75rem; padding: 0 1rem; font-size: 0.875rem; font-weight: 500; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); border-radius: var(--radius); }
+.eti button.eti-pill { border-radius: 1.375rem; }
+.eti button:hover { border-color: var(--ink); }
+.eti button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.eti-notice { background: var(--surface); border-radius: 12px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.eti-notice h2 { font-size: 1.25rem; }
+.eti-notice p { color: var(--ink-2); max-width: 42rem; }
+.eti-small { border: 1px solid var(--articles); border-radius: 12px; padding: 1rem 1.25rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-2); }
+.eti-small strong { color: var(--ink); }
+.eti-results { display: flex; flex-direction: column; gap: 2.5rem; }
+.eti-tiles { display: flex; flex-wrap: wrap; gap: 1rem; }
+.eti-tile { flex: 1 1 15rem; background: var(--surface); border-radius: 12px; padding: 1.25rem 1.4rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.eti-tile .t { font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.eti-tile .v { font-family: var(--serif); font-size: 2.75rem; line-height: 1.1; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
+.eti-tile .v span { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--muted); }
+.eti-tile .s { font-size: 0.8125rem; color: var(--muted); }
+.eti-block { display: flex; flex-direction: column; gap: 1rem; }
+.eti-legend { display: flex; gap: 1.1rem; font-size: 0.8125rem; color: var(--ink-2); flex-wrap: wrap; }
+.eti-legend span { display: flex; align-items: center; gap: 0.4rem; }
+.eti-sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; background: var(--research); }
+.eti-sw.part { opacity: 0.38; }
+.eti-tick { width: 3px; height: 16px; background: var(--ink); display: inline-block; }
+.eti-bars { display: flex; flex-direction: column; gap: 0.9rem; }
+.eti-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
+.eti-bar .l { flex: 1 1 15.5rem; font-size: 0.9375rem; }
+.eti-bar .val { flex: 0 0 9.5rem; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.eti-bar .val span { color: var(--muted); }
+.eti-track { flex: 3 1 20rem; height: 14px; background: var(--line); border-radius: 7px; position: relative; }
+.eti-track .fill { height: 14px; background: var(--research); border-radius: 7px; }
+.eti-track .mark { position: absolute; top: -4px; width: 3px; height: 22px; background: var(--ink); }
+.eti-items .eti-bar { padding: 0.6rem 0; border-top: 1px solid var(--line); gap: 0.25rem 1rem; }
+.eti-items .eti-track { height: 12px; border-radius: 6px; overflow: hidden; }
+.eti-items .any, .eti-items .full { position: absolute; left: 0; top: 0; height: 12px; background: var(--research); }
+.eti-items .any { opacity: 0.38; }
+.eti-foot { display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--muted); max-width: 51rem; }
+.eti-foot strong { color: var(--ink-2); }
+</style>
+<div class="wrap eti" id="eti">
+  <header class="eti-head">
+    <div class="eti-meta"><span class="eti-badge">Preliminary results</span><span>Version 0.2 · reference date 1 December 2026 · one coder, not yet validated</span></div>
+    <h1>e-Transparency Index of Syrian civil society organisations</h1>
+    <p class="eti-lead">What 95 Syrian organisations with a working website publish online about who they are, how they are governed, their money, their work and how people can hold them to account. Organisations are not named.</p>
+  </header>
+
+  <noscript><p class="eti-notice">This page needs JavaScript to show the results.</p></noscript>
+
+  <section class="eti-filters" aria-label="Filters">
+    <div class="eti-row">
+      <h2>Choose a group of organisations</h2>
+      <div class="eti-row">
+        <span class="eti-count" aria-live="polite"><strong id="eti-n">95</strong> of 95 organisations selected</span>
+        <button id="eti-clear" type="button">Clear filters</button>
+      </div>
+    </div>
+    <div class="eti-groups">
+      <fieldset class="eti-group"><legend>Headquarters</legend><div class="eti-pills" id="eti-hq"></div></fieldset>
+      <fieldset class="eti-group"><legend>On an institutional funding list</legend><div class="eti-pills" id="eti-l1"></div></fieldset>
+    </div>
+  </section>
+
+  <div class="eti-notice" id="eti-hidden" role="status" hidden>
+    <h2>This group is too small to show</h2>
+    <p><span id="eti-hidden-n"></span> organisations match these filters. Results are hidden when a group has fewer than 5 organisations, or when showing it would reveal a group that small, so that no organisation can be identified. Remove a filter to see results.</p>
+  </div>
+
+  <div class="eti-results" id="eti-results">
+    <div class="eti-small" id="eti-small" role="status" hidden><strong>Small group: <span id="eti-small-n"></span> organisations.</strong> One organisation can move these averages by several points, so read them as a description of these organisations, not as a pattern.</div>
+
+    <section class="eti-tiles" id="eti-tiles" aria-label="Indices"></section>
+
+    <section class="eti-block">
+      <div class="eti-row">
+        <h2>Seven dimensions</h2>
+        <div class="eti-legend"><span><i class="eti-sw" aria-hidden="true"></i>Selected group, mean score</span><span><i class="eti-tick" aria-hidden="true"></i>All 95 organisations</span></div>
+      </div>
+      <div class="eti-bars" id="eti-dims"></div>
+    </section>
+
+    <section class="eti-block">
+      <h2>What organisations publish, item by item</h2>
+      <div class="eti-pills" id="eti-tabs"></div>
+      <div class="eti-legend"><span><i class="eti-sw" aria-hidden="true"></i>Fully met</span><span><i class="eti-sw part" aria-hidden="true"></i>Partly met</span><span>Share of organisations in the selected group</span></div>
+      <div class="eti-items" id="eti-items"></div>
+    </section>
+  </div>
+
+  <div class="eti-foot">
+    <p><strong>How to read this page.</strong> Each organisation was assessed on 84 items in seven dimensions, on its website and its social media. Scores run from 0 to 100. The e-Transparency Index is the mean of the seven dimensions; the Core Disclosure Index is the mean of the first five.</p>
+    <p>The index measures what is public online on one date. It does not measure how accountable or trustworthy an organisation is.</p>
+  </div>
+</div>
+<script src="{{ '/assets/js/etransparency.js' | relative_url }}" defer></script>
