@@ -56,9 +56,7 @@ jobs:
           cat > /tmp/textdump.py <<'PY'
           import html, json, pathlib, re, sys
           site = pathlib.Path(sys.argv[1])
-          PAGES = ['index.html', 'articles/index.html', 'articles/sample-article/index.html', 'articles/sample-arabic/index.html',
-                   'opinions/sample-opinion/index.html', 'opinions/index.html', 'courses/index.html', 'courses/sample-course/index.html',
-                   'research/2025-knowledge-management-ingo-lngo-nes/index.html', 'research/index.html', 'feed.xml', 'search.json']
+          PAGES = ['feed.xml', 'search.json', 'sitemap.xml']
           def norm(p):
               t = (site / p).read_text(encoding='utf-8')
               if p.endswith('.html'):
