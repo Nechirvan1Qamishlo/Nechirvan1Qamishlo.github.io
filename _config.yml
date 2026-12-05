@@ -26,7 +26,7 @@ formspree_id: maqzwqjb
 
 # Optional: Cloudflare Web Analytics (cookie-free visitor counts).
 # Paste the token from Cloudflare → Analytics → Web Analytics. Leave empty to turn it off.
-cloudflare_analytics_token: ""
+cloudflare_analytics_token: "fcf31f236a49439fad4ed650b984ca75"
 
 # ── Content shelves ──────────────────────────────────────────
 # One Markdown file per item, inside the folder with the same name:
