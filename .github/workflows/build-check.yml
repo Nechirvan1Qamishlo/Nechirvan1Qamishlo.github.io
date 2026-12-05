@@ -51,20 +51,6 @@ jobs:
           sys.exit(1 if problems else 0)
           PY
 
-      - name: Fingerprint (temporary, compares this build with the local preview)
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, pathlib, re
-          site = pathlib.Path('_site')
-          out = {}
-          for f in sorted(site.rglob('*')):
-              if f.suffix not in ('.html', '.xml', '.json'): continue
-              t = f.read_text(encoding='utf-8')
-              t = re.sub(r'<updated>.*?</updated>', '', t)
-              out[str(f.relative_to(site))] = hashlib.sha1(re.sub(r'\s+', '', t).encode()).hexdigest()[:10]
-          print('::notice title=fingerprint::' + json.dumps(out, separators=(',', ':')))
-          PY
-
       - uses: actions/upload-artifact@v4
         with:
           name: built-site
