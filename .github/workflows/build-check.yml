@@ -14,10 +14,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/jekyll-build-pages@v1
+
+      - name: Build with the GitHub Pages version of Jekyll
+        uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
+
+      - name: Check the built pages
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys, xml.dom.minidom
+          site = pathlib.Path('_site')
+          problems = []
+          for must in ['index.html', 'research/index.html', 'courses/index.html', 'articles/index.html',
+                       'opinions/index.html', 'about/index.html', 'contact/index.html', '404.html']:
+              if not (site / must).exists():
+                  problems.append(f'missing page: {must}')
+          pages = sorted(site.rglob('*.html'))
+          for page in pages:
+              text = page.read_text(encoding='utf-8')
+              if '{{' in text or '{%' in text:
+                  problems.append(f'{page}: template code was not rendered')
+          for name in ['feed.xml', 'sitemap.xml']:
+              try:
+                  xml.dom.minidom.parse(str(site / name))
+              except Exception as error:
+                  problems.append(f'{name} is not valid XML: {error}')
+          try:
+              json.loads((site / 'search.json').read_text(encoding='utf-8'))
+          except Exception as error:
+              problems.append(f'search.json is not valid JSON: {error}')
+          print(f'::notice::{len(pages)} pages built')
+          for problem in problems:
+              print(f'::error::{problem}')
+          sys.exit(1 if problems else 0)
+          PY
+
+      - name: Fingerprint (temporary, compares this build with the local preview)
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re
+          site = pathlib.Path('_site')
+          out = {}
+          for f in sorted(site.rglob('*')):
+              if f.suffix not in ('.html', '.xml', '.json'): continue
+              t = f.read_text(encoding='utf-8')
+              t = re.sub(r'<updated>.*?</updated>', '', t)
+              out[str(f.relative_to(site))] = hashlib.sha1(re.sub(r'\s+', '', t).encode()).hexdigest()[:10]
+          print('::notice title=fingerprint::' + json.dumps(out, separators=(',', ':')))
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: built-site
