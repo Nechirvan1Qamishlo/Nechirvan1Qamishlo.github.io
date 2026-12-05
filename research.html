@@ -1,0 +1,76 @@
+---
+layout: default
+title: Research
+section: research
+permalink: /research/
+summary: Journal articles, conference papers and work in progress by Nechirvan A. Othman on NGO strategy, sustainable performance and knowledge management.
+---
+{%- assign shelf = site.data.sections | where: "id", "research" | first -%}
+{%- assign p = site.data.profile -%}
+{%- assign papers = site.research | where_exp: "d", "d.type != 'working-paper'" | sort: "date" | reverse -%}
+{%- assign working = site.research | where: "type", "working-paper" | sort: "date" | reverse -%}
+{%- assign types = papers | map: "type" | compact | uniq -%}
+{%- assign forthcoming = papers | where: "status", "forthcoming" -%}
+{% include shelf-header.html shelf=shelf %}
+
+<section class="focus focus-plain" aria-labelledby="dissertation-heading">
+  <div class="wrap focus-grid">
+    <div class="focus-main">
+      <h2 id="dissertation-heading" class="section-label">Dissertation</h2>
+      <p class="focus-title">{{ p.dissertation.title }}</p>
+      <p class="focus-status">{{ p.dissertation.status }}</p>
+      <p class="focus-summary">{{ p.dissertation.summary }}</p>
+    </div>
+    <dl class="theme-list">
+      {%- for t in p.themes %}
+      <div>
+        <dt>{{ t.title }}</dt>
+        <dd>{{ t.text }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+{%- if working.size > 0 %}
+<section class="listing" aria-labelledby="working-heading">
+  <div class="wrap">
+    <h2 id="working-heading" class="section-label">Work in progress</h2>
+    <ul class="paper-list">
+      {%- for d in working %}
+      {% include entry-paper.html doc=d %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="listing" aria-labelledby="publications-heading">
+  <div class="wrap">
+    <div class="listing-head">
+      <h2 id="publications-heading" class="section-label">Publications</h2>
+      {%- if papers.size > 1 %}
+      <div class="chips" data-filter-group role="group" aria-label="Filter publications">
+        <button class="chip" type="button" data-key="" data-value="" aria-pressed="true">All <span class="chip-count">{{ papers.size }}</span></button>
+        {%- for ty in types %}
+        {%- assign n = papers | where: "type", ty | size %}
+        <button class="chip" type="button" data-key="type" data-value="{{ ty }}" aria-pressed="false">{{ site.data.labels.type[ty] | default: ty }}s <span class="chip-count">{{ n }}</span></button>
+        {%- endfor %}
+        {%- if forthcoming.size > 0 %}
+        <button class="chip" type="button" data-key="status" data-value="forthcoming" aria-pressed="false">Forthcoming <span class="chip-count">{{ forthcoming.size }}</span></button>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- if papers.size > 0 %}
+    <ul class="paper-list" data-filter-list>
+      {%- for d in papers %}
+      {% include entry-paper.html doc=d %}
+      {%- endfor %}
+    </ul>
+    <p class="filter-empty" data-filter-empty hidden>No publications match this filter yet.</p>
+    {%- else %}
+    <p class="empty-state">{{ shelf.empty }}</p>
+    {%- endif %}
+  </div>
+</section>

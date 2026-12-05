@@ -1,0 +1,29 @@
+---
+layout: none
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+{%- assign entries = site.articles | concat: site.opinions | where_exp: "d", "d.stub != true" | sort: "date" | reverse %}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }}: articles and opinions</title>
+  <subtitle>{{ site.description | strip_newlines | xml_escape }}</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <id>{{ '/' | absolute_url }}</id>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author>
+    <name>{{ site.author.name | xml_escape }}</name>
+  </author>
+  {%- for d in entries limit: 30 %}
+  <entry xml:lang="{{ d.lang | default: 'en' }}">
+    <title>{{ d.title | xml_escape }}</title>
+    <link href="{{ d.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ d.url | absolute_url }}</id>
+    <published>{{ d.date | date_to_xmlschema }}</published>
+    <updated>{{ d.updated | default: d.date | date_to_xmlschema }}</updated>
+    <category term="{{ d.collection }}"/>
+    <summary>{{ d.summary | default: d.stance | default: "" | strip_html | xml_escape }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

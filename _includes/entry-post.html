@@ -1,0 +1,19 @@
+{%- assign d = include.doc -%}
+{%- assign words = d.content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<li class="post-row shelf-{{ d.collection }}" data-filter-item data-kind="{{ d.kind | slugify }}" data-lang="{{ d.lang | default: 'en' }}">
+  <article{% include lang-attrs.html doc=d %}>
+    <h3 class="post-title"><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h3>
+    {%- if d.stance %}
+    <p class="post-stance">{{ d.stance }}</p>
+    {%- elsif d.summary %}
+    <p class="post-summary">{{ d.summary }}</p>
+    {%- endif %}
+    <p class="post-meta" dir="ltr">
+      {%- if d.kind %}<span class="badge">{{ d.kind }}</span>{% endif %}
+      <time datetime="{{ d.date | date_to_xmlschema }}">{{ d.date | date: "%-d %B %Y" }}</time>
+      <span>{{ minutes }} min read</span>
+      {%- if d.lang and d.lang != "en" %}<span lang="{{ d.lang }}">{{ site.data.labels.lang[d.lang] | default: d.lang }}</span>{% endif %}
+    </p>
+  </article>
+</li>

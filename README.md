@@ -1,51 +1,54 @@
-# nechirvan.github.io
+# nechirvanothman.me
 
-Personal academic website for **Nechirvan A. Othman** — PhD Researcher in Business Economics and Management, University of Sopron.
+Personal academic website of **Nechirvan A. Othman**, PhD researcher in Business Economics and Management, University of Sopron.
 
-🌐 Live at: [nechirvanothman.me](https://nechirvanothman.me)
+Live at [nechirvanothman.me](https://nechirvanothman.me). Hosted on GitHub Pages, which rebuilds the site with Jekyll after every commit to `main`.
 
-## Structure
+**Adding content? Read [CONTENT-GUIDE.md](CONTENT-GUIDE.md) (Arabic).** One Markdown file per item; no HTML editing.
+
+## Where things live
 
 ```
-/
-├── index.html          # Main one-page site (Home, About, Research, Experience, Publications, Blog, Contact)
-├── blog/
-│   └── index.html      # Blog landing page + subscribe form (add individual posts here)
-├── files/
-│   ├── cv/             # Nechirvan-Othman-CV.pdf → "Download CV" button appears automatically
-│   ├── papers/         # Paper PDFs → "PDF ↓" link appears on the matching publication
-│   └── README.md       # File names for each publication
-├── assets/
-│   ├── css/style.css   # All styles
-│   ├── js/main.js      # Navigation, animations, publication filter, forms, file links
-│   ├── favicon.svg     # Browser tab icon
-│   └── photo.jpg       # Profile photo
-├── 404.html            # "Page not found" page
-├── sitemap.xml         # For Google indexing (update lastmod when you add pages)
-├── robots.txt
-└── _config.yml         # GitHub Pages config
+_research/      one file per paper            → /research/…
+_courses/       one file per course           → /courses/…
+_articles/      one file per article          → /articles/…
+_opinions/      one file per opinion piece    → /opinions/…
+_templates/     copy-paste starting points for the four folders above
+
+_data/profile.yml    bio, education, languages, experience, dissertation, themes
+_data/sections.yml   names and one-line descriptions of the four shelves
+_data/labels.yml     words on badges and filters
+_data/ui.yml         article interface words per language (English, Arabic)
+
+files/papers/        paper PDFs (same name as the file in _research/)
+files/courses/       course materials, one folder per course
+
+index.html, research.html, courses.html, articles.html, opinions.html,
+about.html, contact.html      the pages themselves
+_layouts/, _includes/         page templates
+assets/css/main.css           the whole design (colours and type are set at the top)
+assets/js/site.js             search, filters, dark mode, copy buttons, forms
+_config.yml                   site settings
 ```
 
-## Adding Blog Posts
+## What the site does by itself
 
-1. Create a new folder: `blog/post-slug/index.html`
-2. Copy the blog post template from `blog/index.html`
-3. Add your content
-4. Link from `blog/index.html` and `index.html#blog`
+- Lists every item on its shelf page, newest first, with filters by type and language.
+- Shows items marked `stub: true` under "In preparation" until they are written.
+- Shows a PDF button when a matching file exists in `files/papers/`, and lists course materials found in `files/courses/<course>/`.
+- Generates APA and BibTeX citations, Google Scholar tags, the RSS feed, the sitemap and the search index.
+- Switches an item written with `lang: ar` to right-to-left with an Arabic typeface.
 
-## Contact & Subscribe Forms
+## Forms
 
-Both the contact form (homepage) and the blog subscribe form use the same
-[Formspree](https://formspree.io) form (`maqzwqjb`). Messages are sent in the background
-and the visitor sees a confirmation without leaving the page. Subscriptions arrive with the
-subject "New blog subscriber". A hidden `_gotcha` field blocks simple spam bots.
+The contact form and the "notify me" form post to [Formspree](https://formspree.io) (form id in `_config.yml`). Messages arrive by email; nothing is stored on the site.
 
-## CV and Paper PDFs
+## Previewing changes
 
-See [`files/README.md`](files/README.md). Upload a PDF with the expected name and its button
-appears on the site automatically — no HTML editing needed.
+- **In the browser:** open the repository in GitHub Codespaces. The preview starts by itself on port 4000.
+- **On a computer with Ruby:** `bundle install`, then `bundle exec jekyll serve`.
+- Every pull request is built by the "Build check" workflow, exactly as GitHub Pages would build it.
 
-## Deployment
+## Fonts
 
-Push to the `main` branch. GitHub Pages will auto-deploy.
-Custom domain: set `nechirvanothman.me` as the custom domain in GitHub Pages settings.
+Literata and IBM Plex Sans (with IBM Plex Sans Arabic) are served from `assets/fonts/` under the SIL Open Font License; the licence texts sit next to the files.

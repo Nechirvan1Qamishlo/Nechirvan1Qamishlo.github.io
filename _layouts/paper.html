@@ -1,0 +1,147 @@
+---
+layout: default
+---
+{%- assign key = page.url | split: "/" | last -%}
+{%- assign pdf_path = "/files/papers/" | append: key | append: ".pdf" -%}
+{%- assign pdf_file = site.static_files | where: "path", pdf_path | first -%}
+{%- assign body = content | strip -%}
+{%- assign status = page.status | default: "published" -%}
+{%- capture apa_authors -%}
+  {%- for a in page.authors -%}
+    {%- if forloop.first -%}{{ a }}
+    {%- elsif forloop.last -%}, &amp; {{ a }}
+    {%- else -%}, {{ a }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign bibkey = page.bibkey -%}
+{%- unless bibkey -%}{%- assign bibkey = "othman-" | append: key -%}{%- endunless -%}
+<article class="paper">
+  <header class="article-head">
+    <div class="wrap wrap-narrow">
+      <p class="crumb">
+        <a href="{{ '/research/' | relative_url }}"><span class="tab" aria-hidden="true"></span>Research</a>
+        <span class="badge">{{ site.data.labels.type[page.type] | default: page.type }}</span>
+        {%- if status != "published" %}
+        <span class="badge badge-soft">{{ site.data.labels.status[status] | default: status }}</span>
+        {%- endif %}
+      </p>
+      <h1 class="article-title paper-page-title">{{ page.title }}</h1>
+      <p class="paper-byline">{{ page.authors | join: ", " }}</p>
+      {%- if page.summary %}
+      <p class="article-lede">{{ page.summary }}</p>
+      {%- endif %}
+
+      <dl class="facts">
+        {%- if page.venue %}
+        <div><dt>{% if page.type == "conference" %}Presented at{% elsif status == "under-review" %}Status{% else %}Published in{% endif %}</dt><dd>{% if status == "under-review" %}Manuscript under review{% else %}<cite>{{ page.venue }}</cite>{% endif %}</dd></div>
+        {%- elsif status == "under-review" %}
+        <div><dt>Status</dt><dd>Manuscript under review</dd></div>
+        {%- endif %}
+        <div><dt>Year</dt><dd>{{ page.year }}</dd></div>
+        {%- if page.volume %}
+        <div><dt>Volume</dt><dd>{{ page.volume }}{% if page.issue %} ({{ page.issue }}){% endif %}</dd></div>
+        {%- endif %}
+        {%- if page.pages %}
+        <div><dt>Pages</dt><dd>{{ page.pages }}</dd></div>
+        {%- endif %}
+        {%- if page.issn %}
+        <div><dt>ISSN</dt><dd>{{ page.issn }}</dd></div>
+        {%- endif %}
+      </dl>
+
+      {%- if pdf_file or page.doi or page.link %}
+      <p class="article-actions">
+        {%- if pdf_file %}
+        <a class="btn btn-primary" href="{{ pdf_path | relative_url }}">{% include icon.html name="pdf" %}Download PDF</a>
+        {%- endif %}
+        {%- if page.doi %}
+        <a class="btn" href="https://doi.org/{{ page.doi }}" rel="noopener">{% include icon.html name="external" %}Open at the publisher</a>
+        {%- endif %}
+        {%- if page.link %}
+        <a class="btn" href="{{ page.link }}" rel="noopener">{% include icon.html name="external" %}Read online</a>
+        {%- endif %}
+      </p>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="wrap wrap-narrow paper-body">
+    {%- if body != "" %}
+    <section aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <div class="prose">
+{{ content }}
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if page.keywords.size > 0 %}
+    <section aria-labelledby="keywords-heading">
+      <h2 id="keywords-heading">Keywords</h2>
+      <ul class="tag-list">
+        {%- for k in page.keywords %}
+        <li class="badge badge-soft">{{ k }}</li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <section class="cite" aria-labelledby="cite-heading">
+      <h2 id="cite-heading">How to cite</h2>
+      <div class="cite-box">
+        <p data-cite-text>{{ apa_authors | strip }} ({{ page.year }}{% if status == "forthcoming" %}, forthcoming{% endif %}). {{ page.title }}{% if status == "under-review" %} [Manuscript under review]{% endif %}.{% if page.venue and status != "under-review" %} <em>{{ page.venue }}</em>{% if page.volume %}, <em>{{ page.volume }}</em>{% if page.issue %}({{ page.issue }}){% endif %}{% endif %}{% if page.pages %}, {{ page.pages }}{% endif %}.{% endif %}{% if page.doi %} https://doi.org/{{ page.doi }}{% endif %}</p>
+        <button class="btn btn-small" type="button" data-copy-from="[data-cite-text]" data-copied="Copied">{% include icon.html name="copy" %}<span data-copy-label>Copy</span></button>
+      </div>
+      <details class="cite-details">
+        <summary>BibTeX</summary>
+        <div class="cite-box">
+<pre data-bibtex>@{% if page.type == "conference" %}inproceedings{% elsif page.type == "working-paper" %}unpublished{% else %}article{% endif %}{{ "{" }}{{ bibkey }},
+  author = {{ "{" }}{{ page.authors | join: " and " }}},
+  title = {{ "{" }}{{ page.title }}},
+{%- if page.type == "conference" %}
+  booktitle = {{ "{" }}{{ page.venue }}},
+{%- elsif page.type == "working-paper" %}
+  note = {Manuscript under review},
+{%- else %}
+  journal = {{ "{" }}{{ page.venue }}},
+{%- endif %}
+{%- if page.volume %}
+  volume = {{ "{" }}{{ page.volume }}},
+{%- endif %}
+{%- if page.issue %}
+  number = {{ "{" }}{{ page.issue }}},
+{%- endif %}
+{%- if page.pages %}
+  pages = {{ "{" }}{{ page.pages | replace: "–", "--" }}},
+{%- endif %}
+{%- if page.doi %}
+  doi = {{ "{" }}{{ page.doi }}},
+{%- endif %}
+  year = {{ "{" }}{{ page.year }}}
+}</pre>
+          <button class="btn btn-small" type="button" data-copy-from="[data-bibtex]" data-copied="Copied">{% include icon.html name="copy" %}<span data-copy-label>Copy</span></button>
+        </div>
+      </details>
+    </section>
+
+    <p class="back-link"><a href="{{ '/research/' | relative_url }}">{% include icon.html name="back" %}All research</a></p>
+  </div>
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": {{ page.title | jsonify }},
+  "author": [{% for a in page.authors %}{ "@type": "Person", "name": {{ a | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "datePublished": "{{ page.year }}",
+  {%- if page.venue %}
+  "isPartOf": { "@type": "{% if page.type == 'conference' %}Event{% else %}Periodical{% endif %}", "name": {{ page.venue | jsonify }} },
+  {%- endif %}
+  {%- if page.doi %}
+  "sameAs": "https://doi.org/{{ page.doi }}",
+  {%- endif %}
+  "url": "{{ page.url | absolute_url }}"
+}
+</script>

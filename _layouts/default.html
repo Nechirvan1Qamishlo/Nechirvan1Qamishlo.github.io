@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" dir="ltr" id="top">
+<head>
+{% include head.html %}
+</head>
+<body class="section-{{ page.section | default: 'none' }}">
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

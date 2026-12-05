@@ -1,0 +1,34 @@
+# The four shelves of the site. The order here is the order in the menu and on the homepage.
+# "summary" is the one-line description shown under each page title.
+
+- id: research
+  title: Research
+  url: /research/
+  summary: Journal articles, conference papers and work in progress on NGO strategy, sustainable performance and knowledge management.
+  one: paper
+  many: papers
+  empty: The first publications will be listed here.
+
+- id: courses
+  title: Courses
+  url: /courses/
+  summary: Syllabi, weekly outlines and materials from the courses I teach.
+  one: course
+  many: courses
+  empty: Course pages are in preparation.
+
+- id: articles
+  title: Articles
+  url: /articles/
+  summary: Research notes, field reflections and practical guides for people who study or run nonprofit organisations.
+  one: article
+  many: articles
+  empty: The first articles are being written.
+
+- id: opinions
+  title: Opinions
+  url: /opinions/
+  summary: Short pieces where I take a position on localisation, civil society and academic life.
+  one: opinion
+  many: opinions
+  empty: The first opinion pieces are being written.

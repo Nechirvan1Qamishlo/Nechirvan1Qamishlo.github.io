@@ -1,0 +1,14 @@
+{%- comment -%} Items marked "stub: true" in their front matter: announced, not yet written. {%- endcomment -%}
+{%- if include.docs.size > 0 %}
+<section class="prep" aria-labelledby="prep-heading">
+  <h2 id="prep-heading">In preparation</h2>
+  <ul class="prep-list">
+    {%- for d in include.docs %}
+    <li{% include lang-attrs.html doc=d %}>
+      <span class="prep-title">{{ d.title }}</span>
+      {%- if d.summary %}<span class="prep-summary">{{ d.summary }}</span>{% elsif d.stance %}<span class="prep-summary">{{ d.stance }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

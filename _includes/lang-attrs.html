@@ -1,0 +1,2 @@
+{%- assign l = include.doc.lang | default: "en" -%}
+{%- if l == "ar" or l == "ckb" or include.doc.dir == "rtl" %} lang="{{ l }}" dir="rtl"{% elsif l != "en" %} lang="{{ l }}"{% endif -%}

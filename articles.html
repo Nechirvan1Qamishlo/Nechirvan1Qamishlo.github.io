@@ -1,0 +1,46 @@
+---
+layout: default
+title: Articles
+section: articles
+permalink: /articles/
+summary: Research notes, field reflections and practical guides by Nechirvan A. Othman on nonprofit management and humanitarian practice.
+---
+{%- assign shelf = site.data.sections | where: "id", "articles" | first -%}
+{%- assign posts = site.articles | where_exp: "d", "d.stub != true" | sort: "date" | reverse -%}
+{%- assign stubs = site.articles | where: "stub", true | sort: "title" -%}
+{%- assign kinds = posts | map: "kind" | compact | uniq | sort -%}
+{%- assign langs = posts | map: "lang" | compact | uniq -%}
+{% include shelf-header.html shelf=shelf %}
+
+<section class="listing">
+  <div class="wrap">
+    {%- if posts.size > 0 %}
+    {%- if kinds.size > 1 or langs.size > 1 %}
+    <div class="chips" data-filter-group role="group" aria-label="Filter articles">
+      <button class="chip" type="button" data-key="" data-value="" aria-pressed="true">All <span class="chip-count">{{ posts.size }}</span></button>
+      {%- if kinds.size > 1 %}
+      {%- for k in kinds %}
+      <button class="chip" type="button" data-key="kind" data-value="{{ k | slugify }}" aria-pressed="false">{{ k }}</button>
+      {%- endfor %}
+      {%- endif %}
+      {%- if langs.size > 1 %}
+      {%- for l in langs %}
+      <button class="chip" type="button" data-key="lang" data-value="{{ l }}" aria-pressed="false" lang="{{ l }}">{{ site.data.labels.lang[l] | default: l }}</button>
+      {%- endfor %}
+      {%- endif %}
+    </div>
+    {%- endif %}
+    <ul class="post-list post-list-lead" data-filter-list>
+      {%- for d in posts %}
+      {% include entry-post.html doc=d %}
+      {%- endfor %}
+    </ul>
+    <p class="filter-empty" data-filter-empty hidden>No articles match this filter yet.</p>
+    {%- else %}
+    <p class="empty-state">{{ shelf.empty }}</p>
+    {%- endif %}
+
+    {% include in-preparation.html docs=stubs %}
+    {% include notify.html %}
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+layout: default
+title: Opinions
+section: opinions
+permalink: /opinions/
+summary: Opinion pieces by Nechirvan A. Othman on localisation, civil society and academic life.
+---
+{%- assign shelf = site.data.sections | where: "id", "opinions" | first -%}
+{%- assign posts = site.opinions | where_exp: "d", "d.stub != true" | sort: "date" | reverse -%}
+{%- assign stubs = site.opinions | where: "stub", true | sort: "title" -%}
+{%- assign langs = posts | map: "lang" | compact | uniq -%}
+{% include shelf-header.html shelf=shelf %}
+
+<section class="listing">
+  <div class="wrap">
+    {%- if posts.size > 0 %}
+    {%- if langs.size > 1 %}
+    <div class="chips" data-filter-group role="group" aria-label="Filter opinions">
+      <button class="chip" type="button" data-key="" data-value="" aria-pressed="true">All <span class="chip-count">{{ posts.size }}</span></button>
+      {%- for l in langs %}
+      <button class="chip" type="button" data-key="lang" data-value="{{ l }}" aria-pressed="false" lang="{{ l }}">{{ site.data.labels.lang[l] | default: l }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <ul class="post-list post-list-opinions" data-filter-list>
+      {%- for d in posts %}
+      {% include entry-post.html doc=d %}
+      {%- endfor %}
+    </ul>
+    <p class="filter-empty" data-filter-empty hidden>No opinions match this filter yet.</p>
+    {%- else %}
+    <p class="empty-state">{{ shelf.empty }}</p>
+    {%- endif %}
+
+    {% include in-preparation.html docs=stubs %}
+    <p class="opinion-note">{{ site.data.ui.en.opinion_note }}</p>
+    {% include notify.html %}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<section class="notify" id="notify" aria-labelledby="notify-heading">
+  <div class="notify-text">
+    <h2 id="notify-heading">Get new pieces by email</h2>
+    <p>One short email when a new article or opinion is published. Nothing else.</p>
+  </div>
+  <form action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" data-ajax-form data-success="You are on the list. I will email you when something new is published.">
+    <input type="hidden" name="_subject" value="New subscriber, nechirvanothman.me">
+    <input type="hidden" name="type" value="Notify me about new writing">
+    <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="notify-email">Email address</label>
+    <div class="notify-row">
+      <input id="notify-email" type="email" name="email" required placeholder="you@example.org" autocomplete="email">
+      <button class="btn btn-primary" type="submit">Notify me</button>
+    </div>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <p class="form-note">Prefer a feed reader? <a href="{{ '/feed.xml' | relative_url }}">Subscribe by RSS</a>.</p>
+  </form>
+</section>

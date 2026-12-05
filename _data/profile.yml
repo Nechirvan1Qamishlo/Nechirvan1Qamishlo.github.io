@@ -1,0 +1,105 @@
+# Everything about you that appears on the homepage and the About page.
+# Edit the text here; the pages update by themselves.
+
+statement: I study how local NGOs grow from crisis response into strategic actors.
+
+intro: >-
+  I am a PhD researcher in Business Economics and Management at the University of Sopron,
+  with ten years of practice in the humanitarian sector of Northeast Syria behind the research.
+
+bio:
+  - >-
+    I am a PhD candidate in Business Economics and Management at the István Széchenyi Economics
+    and Management Doctoral School, University of Sopron, supported by the Stipendium Hungaricum
+    scholarship.
+  - >-
+    My research centres on local NGOs operating in crisis-affected areas: how organisations born
+    from necessity transform into strategically aware, sustainably performing actors. I draw on
+    ten years of practitioner experience with international and local organisations across
+    Northeast Syria, including roles at Norwegian People's Aid and CARE International.
+  - >-
+    Beyond my dissertation, I have published on knowledge management in NGOs, cross-cultural
+    volunteering, and strategic entrepreneurship. I teach EU-funded project management, strategic
+    management, and entrepreneurship as an assistant lecturer.
+
+dissertation:
+  title: >-
+    From Sudden Birth to Strategic Roles: The Evolution of Strategic Positioning and Sustainable
+    Performance of LNGOs Operating in Crisis-Affected Areas. Evidence from Syria
+  status: PhD dissertation, in progress
+  summary: >-
+    This dissertation examines how local non-governmental organisations (LNGOs) that emerged
+    organically from the Syrian crisis have evolved their strategic management capacities over
+    time. It investigates how crisis-born organisations build legitimacy, develop adaptive
+    capabilities, and achieve sustainable performance within fragile institutional environments.
+
+themes:
+  - title: Strategic positioning
+    text: How LNGOs move from reactive crisis response to deliberate, mission-aligned strategy in contested environments.
+  - title: Sustainable performance
+    text: Resource configurations, governance mechanisms and stakeholder relations that keep nonprofits sustainable under institutional pressure.
+  - title: Knowledge management
+    text: Inter-organisational learning, knowledge transfer and capability building in local and international NGOs.
+  - title: Crisis contexts
+    text: Institutional fragility, legal ambiguity and political volatility as conditions that shape organisational decisions.
+
+education:
+  - years: 2023 to now
+    degree: PhD, Business Economics and Management
+    place: University of Sopron, Hungary
+  - years: 2017 to 2020
+    degree: MSc, Business Administration
+    place: Damascus University, Syria
+    note: GPA 82.5/100
+  - years: 2012 to 2017
+    degree: BSc, Economics (with honours)
+    place: Al-Furat University, Syria
+    note: GPA 84.64/100
+
+languages:
+  - name: Kurdish
+    level: Native
+  - name: Arabic
+    level: Native
+  - name: English
+    level: C1
+  - name: Hungarian
+    level: Learning
+
+experience:
+  - dates: Jan 2025 to present
+    role: Data Specialist and Social Media Manager
+    org: Reporter Shield
+    text: Leading data solutions for organisational growth; designing data collection, analysis and visualisation processes; coordinating social media strategy and a small team.
+  - dates: Sep to Nov 2024
+    role: Knowledge Management and Innovation Coordinator
+    org: Humanitarian Library and Shelter Centre
+    text: Managed knowledge-sharing platforms, developed best-practice dissemination strategies, and led volunteer teams in content development and capacity-building activities.
+  - dates: Jun 2022 to Mar 2023
+    role: Project Officer, Civil Society and People Participation
+    org: Norwegian People's Aid (NPA)
+    text: Coordinated stakeholder engagement and civil society development in Northeast Syria. Led proposal development, partner capacity building and project monitoring for NPA's civil society programme.
+  - dates: May 2021 to May 2022
+    role: Program Officer, Women's Economic Empowerment
+    org: CARE International
+    text: Led stakeholder mapping, community engagement and gender-transformative programme implementation. Trained women-led businesses on sustainable livelihood practices and climate resilience.
+  - dates: Sep 2020 to Apr 2021
+    role: Community Engagement and Content Development Consultant
+    org: CARE International
+    text: Developed GAD-inclusive content, documented field best practices, and supported M&E plan design and partner reporting.
+  - dates: May to Oct 2019
+    role: Women's Economic Empowerment Training Assistant
+    org: CARE International
+    text: Delivered training on business planning, market gap analysis and marketing for small businesses; built CBO capacities in gender equality.
+  - dates: Nov 2018 to Mar 2019
+    role: Centre Supervisor
+    org: ROJAVA Local NGO and Save the Children (joint)
+    text: Managed partner documentation, staff feedback, and quality educational and child protection services at field level.
+  - dates: May 2017 to Jan 2018
+    role: HR Training and Development Officer
+    org: ROJAVA Local NGO
+    text: Implemented organisation-wide training needs analysis, managed the training budget, and created learning materials across departments.
+
+contact_intro: >-
+  I welcome conversations about research collaboration, conference presentations, consulting on
+  NGO strategy, or simply connecting with fellow scholars and practitioners.

@@ -1,0 +1,58 @@
+# Builds the site exactly as GitHub Pages does, on every pull request,
+# so a mistake in a content file is caught before it reaches the live site.
+name: Build check
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with the GitHub Pages version of Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check the built pages
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys, xml.dom.minidom
+          site = pathlib.Path('_site')
+          problems = []
+          for must in ['index.html', 'research/index.html', 'courses/index.html', 'articles/index.html',
+                       'opinions/index.html', 'about/index.html', 'contact/index.html', '404.html']:
+              if not (site / must).exists():
+                  problems.append(f'missing page: {must}')
+          pages = sorted(site.rglob('*.html'))
+          for page in pages:
+              text = page.read_text(encoding='utf-8')
+              if '{{' in text or '{%' in text:
+                  problems.append(f'{page}: template code was not rendered')
+          for name in ['feed.xml', 'sitemap.xml']:
+              try:
+                  xml.dom.minidom.parse(str(site / name))
+              except Exception as error:
+                  problems.append(f'{name} is not valid XML: {error}')
+          try:
+              json.loads((site / 'search.json').read_text(encoding='utf-8'))
+          except Exception as error:
+              problems.append(f'search.json is not valid JSON: {error}')
+          print(f'::notice::{len(pages)} pages built')
+          for problem in problems:
+              print(f'::error::{problem}')
+          sys.exit(1 if problems else 0)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-site
+          path: _site
+          retention-days: 7
