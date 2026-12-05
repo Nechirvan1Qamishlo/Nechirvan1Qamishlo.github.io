@@ -1,0 +1,20 @@
+---
+layout: none
+permalink: /search.json
+sitemap: false
+---
+[
+  {%- assign docs = site.documents | where_exp: "d", "d.stub != true" %}
+  {%- for d in docs %}
+  {
+    "title": {{ d.title | jsonify }},
+    "url": {{ d.url | relative_url | jsonify }},
+    "section": {{ d.collection | jsonify }},
+    "lang": {{ d.lang | default: "en" | jsonify }},
+    "meta": {% if d.collection == "research" %}{{ d.year | append: "" | jsonify }}{% else %}{{ d.kind | default: "" | jsonify }}{% endif %},
+    "text": {{ d.summary | default: d.stance | default: "" | append: " " | append: d.venue | append: " " | append: d.institution | strip_html | normalize_whitespace | jsonify }},
+    "tags": {{ d.tags | join: " " | jsonify }},
+    "keywords": {{ d.keywords | join: " " | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+]

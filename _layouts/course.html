@@ -1,0 +1,147 @@
+---
+layout: default
+---
+{%- assign key = page.url | split: "/" | last -%}
+{%- assign prefix = "/files/courses/" | append: key | append: "/" -%}
+{%- assign body = content | strip -%}
+{%- capture material_items -%}
+  {%- for f in site.static_files -%}
+    {%- if f.path contains prefix -%}
+      <li><a href="{{ f.path | relative_url }}">{{ f.basename | replace: "-", " " | replace: "_", " " | capitalize }}</a> <span class="file-type">{{ f.extname | remove: "." | upcase }}</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign material_items = material_items | strip -%}
+<article class="course">
+  <header class="article-head">
+    <div class="wrap">
+      <p class="crumb">
+        <a href="{{ '/courses/' | relative_url }}"><span class="tab" aria-hidden="true"></span>Courses</a>
+        {%- if page.status %}
+        <span class="badge">{{ site.data.labels.course_status[page.status] | default: page.status }}</span>
+        {%- endif %}
+      </p>
+      <h1 class="article-title">{{ page.title }}</h1>
+      {%- if page.summary %}
+      <p class="article-lede">{{ page.summary }}</p>
+      {%- endif %}
+      {%- if page.institution or page.level or page.term or page.language or page.format or page.credits %}
+      <dl class="facts facts-wide">
+        {%- if page.institution %}<div><dt>Institution</dt><dd>{{ page.institution }}</dd></div>{% endif %}
+        {%- if page.level %}<div><dt>Level</dt><dd>{{ page.level }}</dd></div>{% endif %}
+        {%- if page.term %}<div><dt>Term</dt><dd>{{ page.term }}</dd></div>{% endif %}
+        {%- if page.language %}<div><dt>Taught in</dt><dd>{{ page.language }}</dd></div>{% endif %}
+        {%- if page.format %}<div><dt>Format</dt><dd>{{ page.format }}</dd></div>{% endif %}
+        {%- if page.credits %}<div><dt>Credits</dt><dd>{{ page.credits }}</dd></div>{% endif %}
+      </dl>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if page.stub %}
+  <div class="wrap">
+    <p class="notice">The syllabus and materials for this course are being prepared and will appear here soon.</p>
+  </div>
+  {%- else %}
+  <div class="wrap course-layout">
+    <div class="course-main">
+      {%- if body != "" %}
+      <section aria-labelledby="about-course">
+        <h2 id="about-course">About this course</h2>
+        <div class="prose">
+{{ content }}
+        </div>
+      </section>
+      {%- endif %}
+
+      {%- if page.outcomes.size > 0 %}
+      <section aria-labelledby="outcomes">
+        <h2 id="outcomes">What you will be able to do</h2>
+        <ul class="outcome-list">
+          {%- for o in page.outcomes %}
+          <li>{{ o }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+
+      {%- if page.schedule.size > 0 %}
+      <section aria-labelledby="outline">
+        <h2 id="outline">Weekly outline</h2>
+        <ol class="schedule">
+          {%- for w in page.schedule %}
+          <li>
+            <span class="schedule-week">Week {{ w.week | default: forloop.index }}</span>
+            <div class="schedule-main">
+              <h3>{{ w.topic }}</h3>
+              {%- if w.notes %}<p>{{ w.notes }}</p>{% endif %}
+              {%- if w.readings.size > 0 %}
+              <ul class="schedule-readings">
+                {%- for r in w.readings %}
+                <li>{{ r }}</li>
+                {%- endfor %}
+              </ul>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+
+      {%- if page.assessment.size > 0 %}
+      <section aria-labelledby="assessment">
+        <h2 id="assessment">Assessment</h2>
+        <table class="assessment">
+          <tbody>
+            {%- for a in page.assessment %}
+            <tr><th scope="row">{{ a.item }}</th><td>{{ a.weight }}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </section>
+      {%- endif %}
+
+      {%- if page.readings.size > 0 %}
+      <section aria-labelledby="readings">
+        <h2 id="readings">Reading list</h2>
+        <ul class="reading-list">
+          {%- for r in page.readings %}
+          <li>{{ r }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+    </div>
+
+    {%- if material_items != "" or page.links.size > 0 %}
+    <aside class="course-side" aria-labelledby="materials">
+      <h2 id="materials">Materials</h2>
+      <ul class="material-list">
+        {{ material_items }}
+        {%- for l in page.links %}
+        <li><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a> <span class="file-type">Link</span></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+    {%- endif %}
+  </div>
+  {%- endif %}
+
+  <div class="wrap">
+    <p class="back-link"><a href="{{ '/courses/' | relative_url }}">{% include icon.html name="back" %}All courses</a></p>
+  </div>
+</article>
+
+{%- unless page.stub %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | default: page.title | jsonify }},
+  "provider": { "@type": "Organization", "name": {{ page.institution | default: "Nechirvan A. Othman" | jsonify }} },
+  "url": "{{ page.url | absolute_url }}"
+}
+</script>
+{%- endunless %}

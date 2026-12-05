@@ -1,13 +1,18 @@
+---
+layout: none
+permalink: /sitemap.xml
+sitemap: false
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://nechirvanothman.me/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://nechirvanothman.me/blog/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <priority>0.7</priority>
-  </url>
+  {%- for p in site.pages %}
+  {%- if p.sitemap != false and p.title %}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+  {%- endif %}
+  {%- endfor %}
+  {%- for d in site.documents %}
+  {%- unless d.stub %}
+  <url><loc>{{ d.url | absolute_url }}</loc>{% if d.collection == "articles" or d.collection == "opinions" %}<lastmod>{{ d.updated | default: d.date | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
+  {%- endunless %}
+  {%- endfor %}
 </urlset>

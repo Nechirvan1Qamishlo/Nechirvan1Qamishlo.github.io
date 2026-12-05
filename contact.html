@@ -1,0 +1,67 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+summary: Write to Nechirvan A. Othman about research collaboration, teaching, conference talks or NGO strategy.
+---
+{%- assign p = site.data.profile -%}
+<header class="shelf-head shelf-head-plain">
+  <div class="wrap">
+    <h1 class="shelf-title">Contact</h1>
+    <p class="shelf-summary">{{ p.contact_intro }}</p>
+  </div>
+</header>
+
+<div class="wrap contact-grid">
+  <form class="contact-form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST" data-ajax-form data-success="Your message has been sent. I will reply as soon as I can.">
+    <input type="hidden" name="_subject" value="New message from nechirvanothman.me">
+    <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" required autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="topic">What is it about?</label>
+      <select id="topic" name="topic">
+        <option>Research collaboration</option>
+        <option>Courses and teaching</option>
+        <option>Conference or talk</option>
+        <option>NGO strategy consulting</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="7" required></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Send message</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <p class="form-note">The form is delivered by Formspree. Your details are used only to reply to you.</p>
+  </form>
+
+  <aside class="contact-side">
+    <h2 class="side-heading">Direct</h2>
+    <dl class="contact-list">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></dd>
+      </div>
+      <div>
+        <dt>University</dt>
+        <dd><a href="mailto:{{ site.author.university_email }}">{{ site.author.university_email }}</a></dd>
+      </div>
+      <div>
+        <dt>ORCID</dt>
+        <dd><a href="https://orcid.org/{{ site.author.orcid }}" rel="me noopener">{{ site.author.orcid }}</a></dd>
+      </div>
+      <div>
+        <dt>Based in</dt>
+        <dd>{{ site.author.location }}</dd>
+      </div>
+    </dl>
+  </aside>
+</div>

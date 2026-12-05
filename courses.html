@@ -1,0 +1,42 @@
+---
+layout: default
+title: Courses
+section: courses
+permalink: /courses/
+summary: Syllabi, weekly outlines and materials from the courses taught by Nechirvan A. Othman.
+---
+{%- assign shelf = site.data.sections | where: "id", "courses" | first -%}
+{%- assign ready = site.courses | where_exp: "c", "c.stub != true" | sort: "title" -%}
+{%- assign stubs = site.courses | where: "stub", true | sort: "title" -%}
+{% include shelf-header.html shelf=shelf %}
+
+<section class="listing">
+  <div class="wrap">
+    {%- if ready.size > 0 %}
+    <ul class="course-grid">
+      {%- for c in ready %}
+      <li>
+        <a class="course-card" href="{{ c.url | relative_url }}">
+          {%- if c.status %}
+          <span class="badge">{{ site.data.labels.course_status[c.status] | default: c.status }}</span>
+          {%- endif %}
+          <h2 class="course-card-title">{{ c.title }}</h2>
+          {%- if c.summary %}
+          <p class="course-card-summary">{{ c.summary }}</p>
+          {%- endif %}
+          <dl class="course-card-facts">
+            {%- if c.institution %}<div><dt>Institution</dt><dd>{{ c.institution }}</dd></div>{% endif %}
+            {%- if c.level %}<div><dt>Level</dt><dd>{{ c.level }}</dd></div>{% endif %}
+            {%- if c.term %}<div><dt>Term</dt><dd>{{ c.term }}</dd></div>{% endif %}
+          </dl>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="empty-state">{{ shelf.empty }}</p>
+    {%- endif %}
+
+    {% include in-preparation.html docs=stubs %}
+  </div>
+</section>

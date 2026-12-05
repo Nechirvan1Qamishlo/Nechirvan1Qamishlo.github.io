@@ -1,1 +1,71 @@
-# GitHub Pages config — pure HTML site, no Jekyll theme
+# ─────────────────────────────────────────────────────────────
+#  nechirvanothman.me — site settings
+#  GitHub Pages rebuilds the site automatically after every change.
+# ─────────────────────────────────────────────────────────────
+
+title: Nechirvan A. Othman
+role: PhD researcher, University of Sopron
+description: >-
+  PhD researcher in Business Economics and Management at the University of Sopron.
+  Research, courses, articles and opinions on NGO strategy, sustainable performance
+  and knowledge management in crisis-affected areas.
+url: https://nechirvanothman.me
+baseurl: ""
+lang: en
+timezone: Europe/Budapest
+
+author:
+  name: Nechirvan A. Othman
+  email: nechirvanothman@gmail.com
+  university_email: Nechirvan.othman@phd.uni-sopron.hu
+  orcid: 0000-0002-9704-4151
+  location: Sopron, Hungary
+
+# Contact and "notify me" forms are delivered by Formspree.
+formspree_id: maqzwqjb
+
+# Optional: Cloudflare Web Analytics (cookie-free visitor counts).
+# Paste the token from Cloudflare → Analytics → Web Analytics. Leave empty to turn it off.
+cloudflare_analytics_token: ""
+
+# ── Content shelves ──────────────────────────────────────────
+# One Markdown file per item, inside the folder with the same name:
+#   _research/  _courses/  _articles/  _opinions/
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+  courses:
+    output: true
+    permalink: /courses/:name/
+  articles:
+    output: true
+    permalink: /articles/:name/
+  opinions:
+    output: true
+    permalink: /opinions/:name/
+
+defaults:
+  - scope: { path: "", type: research }
+    values: { layout: paper, section: research, lang: en }
+  - scope: { path: "", type: courses }
+    values: { layout: course, section: courses, lang: en }
+  - scope: { path: "", type: articles }
+    values: { layout: article, section: articles, lang: en }
+  - scope: { path: "", type: opinions }
+    values: { layout: article, section: opinions, lang: en }
+
+# ── Build ────────────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+future: true
+exclude:
+  - README.md
+  - CONTENT-GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - _templates
+  - vendor
+  - node_modules
+  - files/README.md

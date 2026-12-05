@@ -1,0 +1,43 @@
+# Small interface words used around an article, per language.
+# An article written with "lang: ar" uses the Arabic set; everything else falls back to English.
+
+en:
+  by: By
+  read_before: ""
+  read_after: " min read"
+  contents: Contents
+  updated: Updated
+  copy_link: Copy link
+  copied: Copied
+  share_email: Send by email
+  cite: Cite this piece
+  more: More
+  stub: This piece is being written and will appear here soon.
+  opinion_note: Opinions here are my own. They do not represent the University of Sopron or any organisation I work with.
+
+ar:
+  by: بقلم
+  read_before: "زمن القراءة: "
+  read_after: " د"
+  contents: المحتويات
+  updated: آخر تحديث
+  copy_link: نسخ الرابط
+  copied: تم النسخ
+  share_email: إرسال بالبريد
+  cite: كيفية الاستشهاد بهذا النص
+  more: المزيد
+  stub: هذا النص قيد الكتابة وسيُنشر هنا قريباً.
+  opinion_note: الآراء الواردة هنا تعبّر عن رأيي الشخصي ولا تمثّل جامعة شوبرون أو أي جهة أعمل معها.
+  months:
+    - كانون الثاني/يناير
+    - شباط/فبراير
+    - آذار/مارس
+    - نيسان/أبريل
+    - أيار/مايو
+    - حزيران/يونيو
+    - تموز/يوليو
+    - آب/أغسطس
+    - أيلول/سبتمبر
+    - تشرين الأول/أكتوبر
+    - تشرين الثاني/نوفمبر
+    - كانون الأول/ديسمبر

@@ -1,0 +1,44 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id">
+      <p class="footer-name">Nechirvan A. Othman</p>
+      <p>PhD researcher in Business Economics and Management<br>University of Sopron, Hungary</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="footer-heading">On this site</h2>
+      <ul>
+        {%- for s in site.data.sections %}
+        <li><a href="{{ s.url | relative_url }}">{{ s.title }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer-heading">Elsewhere</h2>
+      <ul>
+        <li><a href="https://orcid.org/{{ site.author.orcid }}" rel="me noopener">ORCID</a></li>
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="footer-bottom">
+      <p>© {{ site.time | date: "%Y" }} Nechirvan A. Othman</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="search-dialog" id="search-dialog" aria-label="Search the site">
+  <form method="dialog" class="search-form">
+    <label class="visually-hidden" for="search-input">Search</label>
+    {% include icon.html name="search" %}
+    <input id="search-input" type="search" placeholder="Search research, courses, articles and opinions" autocomplete="off" data-search-input data-index="{{ '/search.json' | relative_url }}">
+    <button class="tool-btn" type="submit" aria-label="Close search">{% include icon.html name="close" %}</button>
+  </form>
+  <div class="search-results" data-search-results aria-live="polite"></div>
+</dialog>

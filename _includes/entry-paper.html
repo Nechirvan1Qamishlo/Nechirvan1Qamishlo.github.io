@@ -1,0 +1,29 @@
+{%- assign d = include.doc -%}
+{%- assign key = d.url | split: "/" | last -%}
+{%- assign pdf_path = "/files/papers/" | append: key | append: ".pdf" -%}
+{%- assign pdf_file = site.static_files | where: "path", pdf_path | first -%}
+<li class="paper-row" data-filter-item data-type="{{ d.type }}" data-status="{{ d.status | default: 'published' }}">
+  <span class="paper-year">{{ d.year }}</span>
+  <div class="paper-main">
+    <h3 class="paper-title"><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h3>
+    <p class="paper-authors">{{ d.authors | join: ", " }}</p>
+    {%- if d.venue %}
+    <p class="paper-venue"><cite>{{ d.venue }}</cite>{% if d.volume %}, {{ d.volume }}{% if d.issue %}({{ d.issue }}){% endif %}{% endif %}{% if d.pages %}, pp. {{ d.pages }}{% endif %}</p>
+    {%- endif %}
+    {%- if d.summary %}
+    <p class="paper-summary">{{ d.summary }}</p>
+    {%- endif %}
+    <p class="paper-actions">
+      <span class="badge">{{ site.data.labels.type[d.type] | default: d.type }}</span>
+      {%- if d.status and d.status != "published" %}
+      <span class="badge badge-soft">{{ site.data.labels.status[d.status] | default: d.status }}</span>
+      {%- endif %}
+      {%- if pdf_file %}
+      <a class="action-link" href="{{ pdf_path | relative_url }}">{% include icon.html name="pdf" %}PDF</a>
+      {%- endif %}
+      {%- if d.doi %}
+      <a class="action-link" href="https://doi.org/{{ d.doi }}" rel="noopener">{% include icon.html name="external" %}DOI</a>
+      {%- endif %}
+    </p>
+  </div>
+</li>

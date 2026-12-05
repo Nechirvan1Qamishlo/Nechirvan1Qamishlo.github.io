@@ -1,0 +1,113 @@
+---
+layout: default
+---
+{%- assign shelf = site.data.sections | where: "id", page.section | first -%}
+{%- assign t = site.data.ui[page.lang] | default: site.data.ui.en -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="article"{% include lang-attrs.html doc=page %}>
+  <header class="article-head">
+    <div class="wrap wrap-narrow">
+      <p class="crumb" dir="ltr" lang="en">
+        <a href="{{ shelf.url | relative_url }}"><span class="tab" aria-hidden="true"></span>{{ shelf.title }}</a>
+        {%- if page.kind %}<span class="badge">{{ page.kind }}</span>{% endif %}
+      </p>
+      <h1 class="article-title">{{ page.title }}</h1>
+      {%- if page.stance %}
+      <p class="article-lede">{{ page.stance }}</p>
+      {%- elsif page.summary %}
+      <p class="article-lede">{{ page.summary }}</p>
+      {%- endif %}
+      {%- unless page.stub %}
+      <p class="article-meta">
+        <span>{{ t.by }} Nechirvan A. Othman</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include post-date.html date=page.date lang=page.lang %}</time>
+        <span>{{ t.read_before }}{{ minutes }}{{ t.read_after }}</span>
+        {%- if page.updated %}
+        <span>{{ t.updated }} {% include post-date.html date=page.updated lang=page.lang %}</span>
+        {%- endif %}
+      </p>
+      {%- endunless %}
+    </div>
+  </header>
+
+  {%- if page.stub %}
+  <div class="wrap wrap-narrow">
+    <p class="notice">{{ t.stub }}</p>
+  </div>
+  {%- else %}
+  <div class="wrap wrap-narrow article-body">
+    <nav class="toc" data-toc hidden aria-label="{{ t.contents }}">
+      <div class="toc-inner">
+        <h2 class="toc-title">{{ t.contents }}</h2>
+        <ol></ol>
+      </div>
+    </nav>
+    <div class="prose" data-prose>
+{{ content }}
+    </div>
+  </div>
+
+  <footer class="article-foot">
+    <div class="wrap wrap-narrow">
+      {%- if page.tags.size > 0 %}
+      <ul class="tag-list" aria-label="Topics">
+        {%- for tag in page.tags %}
+        <li class="badge badge-soft">{{ tag }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if page.section == "opinions" %}
+      <p class="opinion-note">{{ t.opinion_note }}</p>
+      {%- endif %}
+      <div class="article-actions">
+        <button class="btn" type="button" data-copy="{{ page.url | absolute_url }}" data-copied="{{ t.copied }}">{% include icon.html name="copy" %}<span data-copy-label>{{ t.copy_link }}</span></button>
+        <a class="btn" href="mailto:?subject={{ page.title | uri_escape }}&amp;body={{ page.url | absolute_url | uri_escape }}">{{ t.share_email }}</a>
+      </div>
+      <details class="cite-details">
+        <summary>{{ t.cite }}</summary>
+        <div class="cite-box" dir="ltr" lang="en">
+          <p data-cite-text>Othman, N. A. ({{ page.date | date: "%Y, %B %-d" }}). {{ page.title }}. <em>nechirvanothman.me</em>. {{ page.url | absolute_url }}</p>
+          <button class="btn btn-small" type="button" data-copy-from="[data-cite-text]" data-copied="Copied">{% include icon.html name="copy" %}<span data-copy-label>Copy</span></button>
+        </div>
+      </details>
+    </div>
+  </footer>
+  {%- endif %}
+</article>
+
+{%- assign others = site[page.collection] | where_exp: "d", "d.stub != true" | sort: "date" | reverse -%}
+{%- capture more_items -%}
+  {%- assign shown = 0 -%}
+  {%- for d in others -%}
+    {%- if d.url != page.url and shown < 3 -%}
+      {% include entry-post.html doc=d %}
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign more_items = more_items | strip -%}
+{%- if more_items != "" %}
+<section class="more-posts">
+  <div class="wrap wrap-narrow">
+    <h2>More {{ shelf.title | downcase }}</h2>
+    <ul class="post-list">{{ more_items }}</ul>
+  </div>
+</section>
+{%- endif %}
+
+{%- unless page.stub %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.section == 'opinions' %}OpinionNewsArticle{% else %}Article{% endif %}",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.summary | default: page.stance | default: "" | jsonify }},
+  "inLanguage": {{ page.lang | default: "en" | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "author": { "@type": "Person", "name": "Nechirvan A. Othman", "url": "{{ '/' | absolute_url }}" }
+}
+</script>
+{%- endunless %}

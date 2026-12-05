@@ -1,0 +1,8 @@
+{%- comment -%} A date written for the language of the piece. Usage: include post-date.html date=page.date lang=page.lang {%- endcomment -%}
+{%- assign months = site.data.ui[include.lang].months -%}
+{%- if months -%}
+  {%- assign month_index = include.date | date: "%-m" | minus: 1 -%}
+  {{- include.date | date: "%-d" }} {{ months[month_index] }} {{ include.date | date: "%Y" -}}
+{%- else -%}
+  {{- include.date | date: "%-d %B %Y" -}}
+{%- endif -%}

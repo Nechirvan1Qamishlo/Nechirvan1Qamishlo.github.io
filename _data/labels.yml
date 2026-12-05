@@ -1,0 +1,25 @@
+# Words shown on badges and filters. Change the text on the right side only.
+
+type:
+  journal: Journal article
+  conference: Conference paper
+  review: Book review
+  working-paper: Working paper
+  thesis: Thesis
+
+status:
+  forthcoming: Forthcoming
+  under-review: Under review
+  in-progress: In progress
+
+course_status:
+  current: Teaching now
+  upcoming: Upcoming
+  past: Past course
+
+lang:
+  en: English
+  ar: العربية
+  ku: Kurdî
+  ckb: کوردی
+  hu: Magyar

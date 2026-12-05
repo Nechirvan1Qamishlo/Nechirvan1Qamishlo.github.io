@@ -1,0 +1,33 @@
+{%- comment -%} Tags that Google Scholar and reference managers (Zotero, Mendeley) read. {%- endcomment -%}
+{%- assign key = page.url | split: "/" | last -%}
+{%- assign pdf_path = "/files/papers/" | append: key | append: ".pdf" -%}
+{%- assign pdf_file = site.static_files | where: "path", pdf_path | first -%}
+<meta name="citation_title" content="{{ page.title | escape }}">
+{%- for a in page.authors %}
+<meta name="citation_author" content="{{ a | escape }}">
+{%- endfor %}
+{%- assign pub_year = page.year -%}
+{%- unless pub_year -%}{%- assign pub_year = page.date | date: "%Y" -%}{%- endunless %}
+<meta name="citation_publication_date" content="{{ pub_year }}">
+{%- if page.venue %}
+<meta name="{% if page.type == 'conference' %}citation_conference_title{% else %}citation_journal_title{% endif %}" content="{{ page.venue | escape }}">
+{%- endif %}
+{%- if page.volume %}
+<meta name="citation_volume" content="{{ page.volume }}">
+{%- endif %}
+{%- if page.issue %}
+<meta name="citation_issue" content="{{ page.issue }}">
+{%- endif %}
+{%- if page.first_page %}
+<meta name="citation_firstpage" content="{{ page.first_page }}">
+{%- endif %}
+{%- if page.last_page %}
+<meta name="citation_lastpage" content="{{ page.last_page }}">
+{%- endif %}
+{%- if page.doi %}
+<meta name="citation_doi" content="{{ page.doi }}">
+{%- endif %}
+{%- if pdf_file %}
+<meta name="citation_pdf_url" content="{{ pdf_path | absolute_url }}">
+{%- endif %}
+<meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}">
